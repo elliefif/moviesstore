@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-3">
+    <div class="container">
+        <div class="row mt-3">
+            <div class="col mx-auto mb-3">
+                <h2>Report Review</h2>
+                <hr />
+                <p>
+                    <label>You are reporting the following review:</label>
+                    </p>
+                        <h5 class="card-title">
+                            Review by {{ template_data.review.user.username }}
+                        </h5>
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            {{ template_data.review.data }}
+                        </h6>
+                    <p class="card-text">{{ template_data.review.comment }}</p>
+                <p>
+                <form method="POST">
+                    {% csrf_token %}
+                        <label for="comment">Reason for Report:</label>
+                        <textarea name="comment" required class="form-control" id="report_review.comment">{{ report_review.comment }}</textarea>
+                    </p>
+                    <div class="text-start">
+                        <button type="submit Report" class="btn bg-dark text-white">Submit Report</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
